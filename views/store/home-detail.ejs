@@ -1,0 +1,92 @@
+<%- include('../partials/head') %>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  </head>
+
+  <body class="bg-gradient-to-br from-rose-50 to-pink-50 min-h-screen">
+    <%- include('../partials/nav') %>
+      <main class="container mx-auto p-8 mt-10 max-w-6xl">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-sm bg-white/90">
+          <h2
+            class="text-4xl font-['Playfair_Display'] mb-6 text-center bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
+            <%= home.houseName %>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Image Section -->
+            <div class="rounded-2xl overflow-hidden shadow-lg group">
+              <img src="<%= home.photo %>" alt="<%= home.name %>"
+                class="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+
+            <!-- Details Section -->
+            <div class="space-y-8">
+              <!-- Description -->
+              <div class="bg-gray-50 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                <h3 class="text-2xl font-['Playfair_Display'] mb-3 text-gray-800">
+                  <i class="fas fa-book-open text-rose-500 mr-2"></i>Description
+                </h3>
+                <p class="text-gray-600 font-['Poppins'] leading-relaxed">
+                  <%= home.description %>
+                </p>
+              </div>
+
+              <!-- Location -->
+              <div class="bg-gray-50 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                <h3 class="text-2xl font-['Playfair_Display'] mb-3 text-gray-800">
+                  <i class="fas fa-map-marker-alt text-rose-500 mr-2"></i>Location
+                </h3>
+                <p class="text-gray-600 font-['Poppins']">
+                  <%= home.location %>
+                </p>
+              </div>
+
+              <!-- Price & Rating -->
+              <div class="grid grid-cols-2 gap-6">
+                <!-- Price Card -->
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                  <h3 class="text-2xl font-['Playfair_Display'] mb-3 text-gray-800">
+                    <i class="fas fa-tag text-rose-500 mr-2"></i>Price
+                  </h3>
+                  <p class="text-2xl font-semibold text-rose-500 font-['Poppins']">
+                    ₹<%= home.price %> <span class="text-sm text-gray-500">/night</span>
+                  </p>
+                </div>
+
+                <!-- Rating Card -->
+                <div class="bg-gray-50 rounded-xl p-6 hover:shadow-md transition-all duration-300">
+                  <h3 class="text-2xl font-['Playfair_Display'] mb-3 text-gray-800">
+                    <i class="fas fa-star text-rose-500 mr-2"></i>Rating
+                  </h3>
+                  <div class="flex items-center">
+                    <div class="flex text-yellow-400">
+                      <% for(let i=1; i<=5; i++) { %>
+                        <i class="fas fa-star <%= i <= home.rating ? '' : 'text-gray-300' %>"></i>
+                        <% } %>
+                    </div>
+                    <span class="ml-2 font-['Poppins'] text-gray-600">
+                      <%= home.rating %> / 5
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex gap-4">
+                <button class="flex-1 bg-gradient-to-r from-rose-500 to-pink-600 text-white py-3 px-6 rounded-xl
+                             font-medium transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg">
+                  <i class="fas fa-calendar-check mr-2"></i>Book Now
+                </button>
+                <%- include('../partials/favourite', {home: home}) %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Add Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  </body>
+
+  </html>

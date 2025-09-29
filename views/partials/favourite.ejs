@@ -1,0 +1,15 @@
+<form action="/favourites" method="POST" class="relative">
+  <button type="submit" class="group flex items-center px-3 py-3 rounded-full 
+           bg-gradient-to-r from-pink-500 to-rose-500 
+           hover:from-pink-600 hover:to-rose-600
+           text-white font-['Poppins'] font-medium
+           transform hover:scale-105 transition-all duration-300
+           shadow-md hover:shadow-lg overflow-hidden">
+    <i class="fas fa-heart text-xl"></i>
+    <span
+      class="max-w-0 whitespace-nowrap group-hover:max-w-[200px] overflow-hidden transition-all duration-500 ease-in-out ml-0 group-hover:ml-2">
+      Add to Favourites
+    </span>
+  </button>
+  <input type="hidden" name="id" value="<%= home._id %>">
+</form>

@@ -1,0 +1,240 @@
+<header
+  class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-xl sticky top-0 z-50 backdrop-blur-sm bg-opacity-95"
+>
+  <nav class="container mx-auto px-6 py-4">
+    <div class="flex justify-between items-center">
+      <!-- Logo and Mobile Menu Button -->
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <a
+          href="/"
+          class="font-['Pacifico'] text-3xl text-white hover:text-pink-200 transition-all duration-300 transform hover:scale-105"
+        >
+          airbnb
+        </a>
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-white focus:outline-none"
+        >
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links - Desktop -->
+      <div class="hidden md:flex items-center justify-between flex-1 ml-8">
+        <ul class="flex items-center space-x-8">
+          <% if (isLoggedIn) { %>
+            <% if (user && user.userType === 'guest') { %>
+              <li>
+                <a href="/homes" class="nav-item <%= currentPage === 'Home' ? 'active-nav' : '' %>">
+                  <i class="fas fa-home text-lg"></i>
+                  <span>Homes-List</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/favourites"
+                  class="nav-item <%= currentPage === 'favourites' ? 'active-nav' : '' %>"
+                >
+                  <i class="fas fa-heart text-lg"></i>
+                  <span>Favourites</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/bookings"
+                  class="nav-item <%= currentPage === 'bookings' ? 'active-nav' : '' %>"
+                >
+                  <i class="fas fa-calendar-alt text-lg"></i>
+                  <span>Bookings</span>
+                </a>
+              </li>
+            <% } else { %>
+              <li>
+                <a
+                  href="/host/host-home-list"
+                  class="nav-item <%= currentPage === 'host-homes' ? 'active-nav' : '' %>"
+                >
+                  <i class="fas fa-list text-lg"></i>
+                  <span>Host Homes</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/host/add-home"
+                  class="nav-item <%= currentPage === 'addHome' ? 'active-nav' : '' %>"
+                >
+                  <i class="fas fa-plus-circle text-lg"></i>
+                  <span>Add Home</span>
+                </a>
+              </li>
+            <% } %>
+          <% } %>
+        </ul>
+
+        <!-- Auth Buttons - Desktop -->
+        <ul class="flex items-center space-x-6">
+          <% if(!isLoggedIn){ %>
+          <li>
+            <a
+              href="/signup"
+              class="auth-button text-indigo-600 hover:bg-pink-100"
+            >
+              <i class="fas fa-user-plus text-lg"></i>
+              <span>Sign Up</span>
+            </a>
+          </li>
+          <li>
+            <a href="/login" class="auth-button border-white hover:bg-white/10">
+              <i class="fas fa-sign-in-alt text-lg"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <% } else { %>
+          <li>
+            <form action="/logout" method="POST">
+              <button
+                type="submit"
+                class="auth-button border-white hover:bg-white/20"
+              >
+                <i class="fas fa-sign-out-alt text-lg"></i>
+                <span>Log out</span>
+              </button>
+            </form>
+          </li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+      <ul class="flex flex-col space-y-4">
+        <% if(isLoggedIn){ %> <% if(user && user.userType==='user') { %>
+        <li>
+          <a
+            href="/homes"
+            class="mobile-nav-item <%= currentPage === 'Home' ? 'active-nav' : '' %>"
+          >
+            <i class="fas fa-home text-lg"></i>
+            <span>Homes-List</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/favourites"
+            class="mobile-nav-item <%= currentPage === 'favourites' ? 'active-nav' : '' %>"
+          >
+            <i class="fas fa-heart text-lg"></i>
+            <span>Favourites</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/bookings"
+            class="mobile-nav-item <%= currentPage === 'bookings' ? 'active-nav' : '' %>"
+          >
+            <i class="fas fa-calendar-alt text-lg"></i>
+            <span>Bookings</span>
+          </a>
+        </li>
+        <% } else { %>
+        <li>
+          <a
+            href="/host/host-home-list"
+            class="mobile-nav-item <%= currentPage === 'host-homes' ? 'active-nav' : '' %>"
+          >
+            <i class="fas fa-list text-lg"></i>
+            <span>Host Homes</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/host/add-home"
+            class="mobile-nav-item <%= currentPage === 'addHome' ? 'active-nav' : '' %>"
+          >
+            <i class="fas fa-plus-circle text-lg"></i>
+            <span>Add Home</span>
+          </a>
+        </li>
+        <% } %> <% } %>
+
+        <!-- Mobile Auth Buttons -->
+        <% if(!isLoggedIn){ %>
+        <li>
+          <a href="/signup" class="mobile-auth-button bg-white text-indigo-600">
+            <i class="fas fa-user-plus text-lg"></i>
+            <span>Sign Up</span>
+          </a>
+        </li>
+        <li>
+          <a href="/login" class="mobile-auth-button border-2 border-white">
+            <i class="fas fa-sign-in-alt text-lg"></i>
+            <span>Login</span>
+          </a>
+        </li>
+        <% } else { %>
+        <li>
+          <form action="/logout" method="POST">
+            <button
+              type="submit"
+              class="mobile-auth-button border-2 border-white w-full"
+            >
+              <i class="fas fa-sign-out-alt text-lg"></i>
+              <span>Log out</span>
+            </button>
+          </form>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-item {
+    @apply flex items-center space-x-2 px-4 py-2 rounded-full text-white/90 hover:text-white hover:bg-white/20 transition-all duration-300 font-medium text-sm;
+  }
+
+  .mobile-nav-item {
+    @apply flex items-center space-x-2 px-4 py-3 text-white/90 hover:text-white hover:bg-white/20 transition-all duration-300 font-medium text-sm rounded-lg w-full;
+  }
+
+  .active-nav {
+    @apply bg-white/20 text-white;
+  }
+
+  .auth-button {
+    @apply flex items-center space-x-2 px-6 py-2 rounded-full font-medium transition-all duration-300 transform hover:scale-105 shadow-lg text-sm;
+  }
+
+  .mobile-auth-button {
+    @apply flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 text-sm w-full;
+  }
+</style>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  mobileMenuButton.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+    // Toggle icon between bars and times
+    const icon = mobileMenuButton.querySelector("i");
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-times");
+  });
+</script>
+
+<!-- Add Google Fonts -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Add Font Awesome -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+/>

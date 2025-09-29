@@ -1,0 +1,109 @@
+<%- include('../partials/head') %>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  </head>
+
+  <body class="bg-gradient-to-br from-rose-50 to-pink-50 min-h-screen">
+    <%- include('../partials/nav') %>
+      <main class="container mx-auto mt-12 p-8 max-w-4xl">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 backdrop-blur-sm bg-white/90">
+          <h1
+            class="text-4xl font-['Playfair_Display'] mb-2 text-center bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">
+            <%= editing ? "Edit Your Property" : "List Your Property" %>
+          </h1>
+          <p class="text-gray-500 text-center mb-8 font-['Poppins']">Share your space, unlock new possibilities</p>
+
+          <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data" class="max-w-2xl mx-auto space-y-6">
+            <input type="hidden" name="id" value="<%= editing ? home._id : ''%>" />
+
+            <!-- House Name -->
+            <div class="form-group">
+              <label class="form-label">House Name</label>
+              <div class="relative">
+                <i class="fas fa-home absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" name="houseName" value="<%= editing ? home.houseName : ''%>"
+                  placeholder="Enter your House Name" class="form-input pl-10" />
+              </div>
+            </div>
+
+            <!-- Price & Rating Group -->
+            <div class="grid grid-cols-2 gap-6">
+              <div class="form-group">
+                <label class="form-label">Price Per Night</label>
+                <div class="relative">
+                  <i class="fas fa-tag absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input type="text" name="price" value="<%= editing ? home.price : ''%>" placeholder="$"
+                    class="form-input pl-10" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Rating</label>
+                <div class="relative">
+                  <i class="fas fa-star absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                  <input type="text" name="rating" value="<%= editing ? home.rating : ''%>" placeholder="0-5"
+                    class="form-input pl-10" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <div class="relative">
+                <i class="fas fa-map-marker-alt absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" name="location" value="<%= editing ? home.location : ''%>"
+                  placeholder="City, Country" class="form-input pl-10" />
+              </div>
+            </div>
+
+            <!-- image upload -->
+            <div class="form-group">
+              <label class="form-label">Photo URL</label>
+              <div class="relative">
+                <i class="fas fa-camera absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="file" name="photo" class="form-input pl-10 hover:bg-black/20" accept="image/*"/>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <div class="relative">
+                <i class="fas fa-edit absolute left-3 top-4 text-gray-400"></i>
+                <textarea name="description" placeholder="Tell us about your place"
+                  class="form-input pl-10 min-h-[120px]"><%= editing ? home.description : ''%></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-gradient-to-r from-rose-500 to-pink-600 text-white py-3 rounded-xl
+                     font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 
+                     transition-all duration-300 hover:from-rose-600 hover:to-pink-700">
+              <i class="fas <%= editing ? 'fa-edit' : 'fa-plus-circle' %> mr-2"></i>
+              <%= editing ? "Update Property" : "List Property" %>
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <!-- Add Font Awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+      <style>
+        .form-group {
+          @apply space-y-1;
+        }
+
+        .form-label {
+          @apply block text-sm font-medium text-gray-700 font-['Poppins'] mb-1;
+        }
+
+        .form-input {
+          @apply w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all duration-300 font-['Poppins'];
+        }
+      </style>
+  </body>
+
+  </html>
