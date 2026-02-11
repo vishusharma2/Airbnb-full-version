@@ -61,7 +61,7 @@ const multerOptions = {
   fileFilter,
 };
 
-app.use(express.urlencoded());
+app.use(express.urlencoded({ extended: false }));
 app.use(multer(multerOptions).single("photo"));
 app.use(express.static(path.join(rootDir, "public")));
 app.use("/uploads", express.static(path.join(rootDir, "uploads")));

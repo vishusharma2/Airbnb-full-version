@@ -110,7 +110,7 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
       <ul class="flex flex-col space-y-4">
-        <% if(isLoggedIn){ %> <% if(user && user.userType==='user') { %>
+        <% if(isLoggedIn){ %> <% if(user && user.userType==='guest') { %>
         <li>
           <a
             href="/homes"

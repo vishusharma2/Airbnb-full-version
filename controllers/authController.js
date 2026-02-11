@@ -114,34 +114,46 @@ exports.postSignUp = [
 ]
 
 exports.postLogin = async(req, res, next) => {
-  const {email , password} = req.body;
-  const user = await User.findOne({email});
-  if(!user){
-    return res.status(422).render("auth/login",{
+  try {
+    const {email , password} = req.body;
+    const user = await User.findOne({email});
+    if(!user){
+      return res.status(422).render("auth/login",{
+        pageTitle: "Login",
+        currentPage: "login",
+        isLoggedIn: false,
+        errors: ["User does not exist"],
+        oldInput: {email},
+        user: {},
+      })
+    }
+
+    const isMatch = await bcrypt.compare(password,user.password);
+    if(!isMatch){
+      return res.status(422).render("auth/login",{
+        pageTitle: "Login",
+        currentPage: "login",
+        isLoggedIn: false,
+        errors: ["Invalid password"],
+        oldInput: {email},
+        user: {},
+      })
+    }
+
+    req.session.isLoggedIn = true;
+    req.session.user = user;
+    res.redirect("/")
+  } catch(err) {
+    console.log("Error during login:", err);
+    res.status(500).render("auth/login",{
       pageTitle: "Login",
       currentPage: "login",
       isLoggedIn: false,
-      errors: ["User does not exist"],
-      oldInput: {email},
+      errors: ["Something went wrong. Please try again."],
+      oldInput: {email: req.body.email},
       user: {},
     })
   }
-
-  const isMatch = await bcrypt.compare(password,user.password);
-  if(!isMatch){
-    return res.status(422).render("auth/login",{
-      pageTitle: "Login",
-      currentPage: "login",
-      isLoggedIn: false,
-      errors: ["Invalid password"],
-      oldInput: {email},
-      user: {},
-    })
-  }
-
-  req.session.isLoggedIn = true;
-  req.session.user = user;
-  res.redirect("/")
 }
 
 exports.postLogout = (req, res, next) => {
